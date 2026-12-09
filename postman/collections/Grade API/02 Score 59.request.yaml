@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/api/grade"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"score":59}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 200", function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test("59 is failing", function () {
+          pm.expect(pm.response.json()).to.deep.equal({ score: 59, passed: false });
+      });
+    language: text/javascript
+order: 2000
